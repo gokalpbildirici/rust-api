@@ -1,0 +1,199 @@
+/* Genel Stil */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #1a1a1a; /* Koyu karbon arka plan */
+    color: #e0e0e0; /* Açık gri metin */
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Sayfanın tamamını kapla */
+}
+
+/* Konteynerler */
+.container {
+    max-width: 1200px;
+    width: 90%; /* Daha responsive */
+    margin: 2em auto;
+    padding: 1.5em;
+    background-color: #2a2a2a; /* Daha açık karbon kutu */
+    border-radius: 12px; /* Daha yuvarlak köşeler */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5); /* Daha belirgin gölge */
+    border: 1px solid #3a3a3a; /* Hafif kenarlık */
+}
+
+h1, h2, h3 {
+    color: #6495ed; /* Parlement mavisi başlıklar */
+    margin-bottom: 1em;
+    border-bottom: 2px solid #4169e1; /* Daha belirgin alt çizgi */
+    padding-bottom: 0.5em;
+    text-align: center;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+p {
+    text-align: center;
+    margin-bottom: 1.5em;
+}
+
+a {
+    color: #6495ed; /* Parlement mavisi linkler */
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #4169e1; /* Daha koyu parlement mavisi */
+    text-decoration: underline;
+}
+
+/* Form Stili */
+form {
+    background-color: #3a3a3a; /* Koyu gri form arka planı */
+    padding: 2em;
+    border-radius: 10px;
+    margin-top: 2em;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    border: 1px solid #4a4a4a;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.8em;
+    font-weight: bold;
+    color: #c0c0c0;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="submit"],
+button {
+    width: calc(100% - 24px); /* Padding ve border'ı hesaba kat */
+    padding: 12px;
+    margin-bottom: 1.2em;
+    border: 1px solid #555;
+    border-radius: 6px;
+    background-color: #4a4a4a; /* Koyu gri input */
+    color: #e0e0e0;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    border-color: #6495ed; /* Odaklandığında parlement mavisi kenarlık */
+    background-color: #5a5a5a;
+    outline: none;
+}
+
+input[type="submit"],
+button {
+    background-color: #6495ed; /* Parlement mavisi buton */
+    color: white;
+    cursor: pointer;
+    border: none;
+    font-size: 1.1em;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+input[type="submit"]:hover,
+button:hover {
+    background-color: #4169e1; /* Daha koyu parlement mavisi */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Tablo Stili */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2em;
+    background-color: #3a3a3a; /* Koyu gri tablo arka planı */
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+th, td {
+    border: 1px solid #4a4a4a; /* Koyu gri kenarlık */
+    padding: 15px;
+    text-align: left;
+    color: #c0c0c0;
+}
+
+th {
+    background-color: #4a4a4a; /* Koyu gri başlık arka planı */
+    color: #e0e0e0;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+tr:nth-child(even) {
+    background-color: #333; /* Çift satırlar için biraz daha koyu */
+}
+
+tr:hover {
+    background-color: #444; /* Satır üzerine gelindiğinde */
+}
+
+/* Hata Mesajları */
+.error {
+    color: #ff6347; /* Domates kırmızısı hata metni */
+    margin-top: 1.5em;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Chart.js Konteyneri */
+.chart-container {
+    background-color: #3a3a3a;
+    border: 1px solid #4a4a4a;
+    padding: 2em;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    margin-top: 2em;
+    position: relative; /* Responsive için */
+    height: 400px; /* Sabit yükseklik */
+}
+
+/* Özel buton stilleri (silme butonu gibi) */
+form button[type="submit"] {
+    background-color: #dc3545; /* Kırmızı silme butonu */
+    width: auto;
+    padding: 8px 15px;
+    margin-bottom: 0;
+    font-size: 0.9em;
+    text-transform: none;
+}
+
+form button[type="submit"]:hover {
+    background-color: #c82333;
+}
+
+/* Responsive Ayarlamalar */
+@media (max-width: 768px) {
+    .container {
+        width: 95%;
+        margin: 1em auto;
+        padding: 1em;
+    }
+    h1, h2, h3 {
+        font-size: 1.5em;
+    }
+    th, td {
+        padding: 10px;
+        font-size: 0.8em;
+    }
+    input[type="text"], input[type="password"], input[type="submit"], button {
+        padding: 10px;
+        font-size: 0.9em;
+    }
+    .chart-container {
+        height: 300px;
+        padding: 1em;
+    }
+}

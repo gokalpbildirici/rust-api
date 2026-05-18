@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Kontrol Paneli</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Kontrol Paneline Hoş Geldiniz!</h2>
+        <p>Başarıyla giriş yaptınız.</p>
+
+        <h3>Düzenlenebilir Öğeleriniz (SQLite'dan)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Ad</th>
+                    <th>Değer</th>
+                    <th>Eylemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- LOCAL_ITEMS_PLACEHOLDER -->
+            </tbody>
+        </table>
+
+        <h3>Yeni Düzenlenebilir Öğe Ekle</h3>
+        <form action="/add_item" method="post">
+            <label for="name">Ad:</label>
+            <input type="text" id="name" name="name" required>
+            <label for="value">Değer:</label>
+            <input type="text" id="value" name="value" required>
+            <input type="submit" value="Öğe Ekle">
+        </form>
+
+        <h3>Dünya Bankası Nüfus Verileri (data.un.org ile ilişkili kaynaktan)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>DB ID</th>
+                    <th>Ülke Adı</th>
+                    <th>Yıl</th>
+                    <th>Nüfus</th>
+                    <th>Eylemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- EXTERNAL_DATA_PLACEHOLDER -->
+            </tbody>
+        </table>
+
+        <p><a href="/">Ana Sayfaya Geri Dön</a></p>
+    </div>
+</body>
+</html>

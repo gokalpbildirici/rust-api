@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Nüfus Verileri Grafiği</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Seçili Ülkelerin Nüfus Gelişimi (Son 20 Yıl)</h1>
+        <div class="chart-container">
+            <canvas id="populationChart"></canvas>
+        </div>
+        <p>Giriş yapmak ve tüm verilere erişmek için <a href="/login_form">buraya tıklayın</a>.</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const chartDataJson = `<!-- CHART_DATA_PLACEHOLDER -->`;
+            let rawChartData = [];
+            try {
+                rawChartData = JSON.parse(chartDataJson);
+            } catch (e) {
+                console.error("Grafik verileri JSON ayrıştırma hatası:", e);
+                return;
+            }
+
+            // Verileri ülkelere göre grupla
+            const groupedData = rawChartData.reduce((acc, item) => {
+                if (!acc[item.country_name]) {
+                    acc[item.country_name] = [];
+                }
+                acc[item.country_name].push(item);
+                return acc;
+            }, {});
+
+            // Yılları (etiketleri) al
+            const years = [...new Set(rawChartData.map(item => item.date))].sort();
+
+            // Her ülke için bir dataset oluştur
+            const datasets = Object.keys(groupedData).map((countryName, index) => {
+                const countryData = groupedData[countryName].sort((a, b) => a.date.localeCompare(b.date));
+                const populations = years.map(year => {
+                    const dataPoint = countryData.find(item => item.date === year);
+                    return dataPoint ? dataPoint.value : null; // Veri yoksa null
+                });
+
+                // Her ülke için farklı bir parlement mavisi tonu
+                const colors = [
+                    'rgba(100, 149, 237, 1)', // CornflowerBlue
+                    'rgba(70, 130, 180, 1)',  // SteelBlue
+                    'rgba(65, 105, 225, 1)',  // RoyalBlue
+                    'rgba(0, 0, 128, 1)',     // Navy
+                    'rgba(30, 144, 255, 1)'   // DodgerBlue
+                ];
+                const backgroundColor = colors[index % colors.length];
+                const borderColor = colors[index % colors.length];
+
+                return {
+                    label: countryName,
+                    data: populations,
+                    fill: false,
+                    borderColor: borderColor,
+                    backgroundColor: backgroundColor,
+                    tension: 0.4, // Çizgiyi yumuşat
+                    pointRadius: 3,
+                    pointHoverRadius: 7,
+                    pointBackgroundColor: backgroundColor,
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2
+                };
+            });
+
+            const ctx = document.getElementById('populationChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line', // Çizgi grafik
+                data: {
+                    labels: years,
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false, // Responsive için önemli
+                    plugins: {
+                        legend: {
+                        display: true,
+                            position: 'top',
+                            labels: {
+                                color: '#e0e0e0' // Efsane metin rengi
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Seçili Ülkelerin Nüfus Gelişimi',
+                            color: '#e0e0e0', // Başlık rengi
+                            font: {
+                                size: 18
+                            }
+                        },
+                        tooltip: {
+                            enabled: true,
+                            mode: 'index',
+                            intersect: false,
+                            backgroundColor: 'rgba(42, 42, 42, 0.9)', // Tooltip arka planı
+                            titleColor: '#6495ed', // Tooltip başlık rengi
+                            bodyColor: '#e0e0e0', // Tooltip metin rengi
+                            borderColor: '#6495ed',
+                            borderWidth: 1,
+                            callbacks: {
+                                title: function(context) {
+                                    return 'Yıl: ' + context[0].label;
+                                },
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        let value = parseInt(context.parsed.y);
+                                        if (value >= 1000000000) {
+                                            label += (value / 1000000000).toFixed(2) + ' Milyar';
+                                        } else if (value >= 1000000) {
+                                            label += (value / 1000000).toFixed(2) + ' Milyon';
+                                        } else if (value >= 1000) {
+                                            label += (value / 1000).toFixed(2) + ' Bin';
+                                        } else {
+                                            label += value;
+                                        }
+                                    }
+                                    return label;
+                                }
+                            }
+                        },
+                        datalabels: { // Datalabels eklentisi ile ok gösterimi
+                            display: false, // Varsayılan olarak kapalı
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Yıl',
+                                color: '#e0e0e0' // X ekseni başlık rengi
+                            },
+                            ticks: {
+                                color: '#e0e0e0' // X ekseni etiket rengi
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)' // Izgara rengi
+                            }
+                        },
+                        y: {
+                            beginAtZero: false, // Nüfus 0'dan başlamayabilir
+                            title: {
+                                display: true,
+                                text: 'Nüfus',
+                                color: '#e0e0e0' // Y ekseni başlık rengi
+                            },
+                            ticks: {
+                                color: '#e0e0e0', // Y ekseni etiket rengi
+                                callback: function(value, index, values) {
+                                    if (parseInt(value) >= 1000000000) {
+                                        return (value / 1000000000).toFixed(1) + ' Milyar';
+                                    } else if (parseInt(value) >= 1000000) {
+                                        return (value / 1000000).toFixed(1) + ' Milyon';
+                                    } else if (parseInt(value) >= 1000) {
+                                        return (value / 1000).toFixed(1) + ' Bin';
+                                    }
+                                    return value;
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)' // Izgara rengi
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
